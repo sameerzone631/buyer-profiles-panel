@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Buyer Profiles — Instagram Only</title>
+  <style>
+    :root{--bg:#070d1a;--card:#0f1720;--muted:#9fb2cc;--btn:#06283d;--text:#e6eef8}
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text);padding:18px;margin:0}
+    h1{font-size:18px;margin:0 0 10px}
+    p.note{color:var(--muted);margin:0 0 16px;font-size:13px}
+    ul{list-style:none;padding:0;margin:0;max-width:980px}
+    li{background:var(--card);margin-bottom:8px;padding:12px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .name{font-weight:600;word-break:break-word}
+    .links{display:flex;gap:8px;flex-shrink:0}
+    a.btn{padding:6px 12px;border-radius:8px;text-decoration:none;font-size:13px;background:var(--btn);color:#cfe9ff;border:1px solid rgba(255,255,255,0.05);transition:all .15s ease}
+    a.btn:active{transform:scale(.96)}
+    footer{margin-top:14px;color:var(--muted);font-size:13px}
+    @media(max-width:520px){ li{flex-direction:column;align-items:flex-start} .links{width:100%} }
+  </style>
+</head>
+<body>
+  <h1>Buyer Profiles</h1>
+  <p class="note">Tap <b>IG</b> to open Instagram app (if installed) or <b>IG Web</b> for browser.</p>
+  <ul id="list"></ul>
+  <footer>Best: open in Chrome (Android) or Safari (iOS) for direct app launch.</footer>
+
+  <script>
+    const users = [
+      "nandhini1771","89.40068870","anu_priya_butterfly143","atharwaaaeer","lakme6765",
+      "mani1627mani","_neethur","divyavittaldas","venk_at1741","rubini4799",
+      "prcsilkssaree","sponnala_24","se.nthil7033","priya_ilango_","kavitha_thennavan",
+      "sasirekharajesh","bujji_ma_0918","kavithathehr","poojaahir8379","ak.akansha00",
+      "krishnanrejani","suhashinivinoth","hema.kumar.92","priyanka_coimbatore","ganesh_muthusamy_01",
+      "srimuralidharan26","mathi7611","kamalnayanbagul","naliniilango","sugunasuguna220",
+      "renjoos","gvnarasimhamurthy","chaseifukan","renuka.nambiar.39","primnaprimna",
+      "divyajagadeesh_","dakshaleelavati","suryakumarisonti","geethalakshmisanthanakrishnan","sarandhana3",
+      "bhuvi_sanju_rupaa","maria.cecelia.7547","kalpanasudhiksha","vandana.kaushal.71465","viji.4best",
+      "satya74891","j.deboral","sathi.sateesh.98","tamil.teacher_s.nirmala","arunagopanarunagopan",
+      "muralidharan995","vi_jay.2405","banupriya5436","chaseifu","ranichaan","artistrajasree"
+    ];
+
+    // Fast render: build all <li> at once
+    const html = users.map(u => {
+      const safe = encodeURIComponent(u);
+      return `
+        <li>
+          <span class="name">${u}</span>
+          <span class="links">
+            <a class="btn" href="instagram://user?username=${safe}">IG</a>
+            <a class="btn" href="https://instagram.com/${safe}" target="_blank" rel="noopener">IG Web</a>
+          </span>
+        </li>
+      `;
+    }).join("");
+
+    document.getElementById("list").innerHTML = html;
+  </script>
+</body>
+</html>
